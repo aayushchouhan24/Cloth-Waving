@@ -1,4 +1,4 @@
-# Builds this component and publishes it to aayushchouhan24/ui-components at components/cloth-waving/.
+# Builds this component and publishes it to aayushchouhan24/UI-Components at components/cloth-waving/.
 # Needs the repo secret UI_COMPONENTS_TOKEN: a fine-grained token with Contents read/write on ui-components.
 name: Sync to ui-components
 on:
@@ -22,7 +22,7 @@ jobs:
           VITE_ASSET_URL: ${{ vars.ASSET_URL }}
       - uses: actions/checkout@v4
         with:
-          repository: aayushchouhan24/ui-components
+          repository: aayushchouhan24/UI-Components
           token: ${{ secrets.UI_COMPONENTS_TOKEN }}
           path: site
       - name: Publish build
