@@ -1,0 +1,40 @@
+# Builds this component and publishes it to aayushchouhan24/ui-components at components/cloth-waving/.
+# Needs the repo secret UI_COMPONENTS_TOKEN: a fine-grained token with Contents read/write on ui-components.
+name: Sync to ui-components
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+concurrency: sync-ui-components
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx parcel build index.html --public-url ./ --out-dir dist --no-cache
+        env:
+          VIDEO_URL: ${{ vars.VIDEO_URL }}
+          VITE_ASSET_URL: ${{ vars.ASSET_URL }}
+      - uses: actions/checkout@v4
+        with:
+          repository: aayushchouhan24/ui-components
+          token: ${{ secrets.UI_COMPONENTS_TOKEN }}
+          path: site
+      - name: Publish build
+        run: |
+          rm -rf site/components/cloth-waving
+          mkdir -p site/components/cloth-waving
+          cp -r dist/. site/components/cloth-waving/
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A components/cloth-waving
+          git diff --cached --quiet && exit 0
+          git commit -m "Update cloth-waving from ${{ github.repository }}@${GITHUB_SHA::7}"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
