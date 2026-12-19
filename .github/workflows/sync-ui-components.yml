@@ -1,6 +1,6 @@
-# Builds this component and publishes it to aayushchouhan24/UI-Components at components/cloth-waving/.
-# Needs the repo secret UI_COMPONENTS_TOKEN: a fine-grained token with Contents read/write on ui-components.
-name: Sync to ui-components
+# Builds this component and publishes it to aayushchouhan24/Project-Collection at p/cloth-waving/.
+# Needs the repo secret UI_COMPONENTS_TOKEN: a fine-grained token with Contents read/write on Project-Collection.
+name: Sync to Project-Collection
 on:
   push:
     branches: [main, master]
@@ -22,18 +22,18 @@ jobs:
           VITE_ASSET_URL: ${{ vars.ASSET_URL }}
       - uses: actions/checkout@v4
         with:
-          repository: aayushchouhan24/UI-Components
+          repository: aayushchouhan24/Project-Collection
           token: ${{ secrets.UI_COMPONENTS_TOKEN }}
           path: site
       - name: Publish build
         run: |
-          rm -rf site/components/cloth-waving
-          mkdir -p site/components/cloth-waving
-          cp -r dist/. site/components/cloth-waving/
+          rm -rf site/p/cloth-waving
+          mkdir -p site/p/cloth-waving
+          cp -r dist/. site/p/cloth-waving/
           cd site
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A components/cloth-waving
+          git add -A p/cloth-waving
           git diff --cached --quiet && exit 0
           git commit -m "Update cloth-waving from ${{ github.repository }}@${GITHUB_SHA::7}"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
